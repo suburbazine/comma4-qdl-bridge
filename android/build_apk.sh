@@ -4,7 +4,7 @@ set -euo pipefail
 SDK_ROOT="${ANDROID_SDK_ROOT:-$HOME/Android/Sdk}"
 BUILD_TOOLS_VER="${BUILD_TOOLS_VER:-36.0.0}"
 PLATFORM_VER="${PLATFORM_VER:-android-35}"
-OUT_APK="${OUT_APK:-C4-QDL-Bridge-v1.0.0.apk}"
+OUT_APK="${OUT_APK:-C4-QDL-Bridge-v1.0.1.apk}"
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BUILD="$ROOT/build"

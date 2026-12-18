@@ -26,7 +26,7 @@ Built to recover a Comma Four stuck in Qualcomm QDL/EDL (`3801:9008` / `05c6:900
 
 ### Option A: Phone-Only Roadside Recovery (No PC Needed)
 
-1. Download and install **`C4-QDL-Bridge-v1.0.0.apk`** from the [Releases](https://github.com/suburbazine/comma4-qdl-bridge/releases) page (or build from `android/`).
+1. Download and install **`C4-QDL-Bridge-v1.0.1.apk`** from the [Releases](https://github.com/suburbazine/comma4-qdl-bridge/releases) page (or build from `android/`).
 2. While on Wi-Fi/cellular, open **C4 QDL Bridge** and tap **Fetch Loader** once to download and SHA-256 verify `programmer.bin` (`5e9d3004...`) from `commaai/flash` into offline app storage.
 3. Unplug all cables from the Comma Four for ~3 seconds, then plug a straight-through USB-C cable directly between the Android phone (USB Host) and the Comma Four.
 4. Tap **Allow** on Android's USB prompt. Confirm `USB: 3801:9008` appears at the top.

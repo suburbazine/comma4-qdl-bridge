@@ -10,6 +10,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.graphics.Color;
+import android.graphics.Insets;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.hardware.usb.UsbConstants;
@@ -25,6 +26,9 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
@@ -112,11 +116,22 @@ public class MainActivity extends Activity {
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
+    requestWindowFeature(Window.FEATURE_NO_TITLE);
     getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-    getWindow().setStatusBarColor(Color.parseColor("#0B0F17"));
+    getWindow().setDecorFitsSystemWindows(false);
+    getWindow().setStatusBarColor(Color.TRANSPARENT);
+    getWindow().setNavigationBarColor(Color.TRANSPARENT);
     usbMgr = (UsbManager) getSystemService(Context.USB_SERVICE);
 
-    setContentView(buildUi());
+    View root = buildUi();
+    setContentView(root);
+    WindowInsetsController wic = getWindow().getInsetsController();
+    if (wic != null) {
+      wic.setSystemBarsAppearance(0,
+          WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+              | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
+    }
+    root.requestApplyInsets();
 
     IntentFilter f = new IntentFilter();
     f.addAction(ACTION_USB_PERM);
@@ -124,7 +139,7 @@ public class MainActivity extends Activity {
     f.addAction(UsbManager.ACTION_USB_DEVICE_DETACHED);
     registerReceiver(usbReceiver, f, Context.RECEIVER_NOT_EXPORTED);
 
-    appendLog("C4 QDL Bridge v1.0.0 ready. Type 'help' or tap an action button.");
+    appendLog("C4 QDL Bridge v1.0.1 ready. Type 'help' or tap an action button.");
     scanDevices();
     ensureUsbOpen(true);
     updateStatusPills();
@@ -193,7 +208,19 @@ public class MainActivity extends Activity {
     LinearLayout root = new LinearLayout(this);
     root.setOrientation(LinearLayout.VERTICAL);
     root.setBackgroundColor(Color.parseColor("#0B0F17"));
-    root.setPadding(dp(14), dp(36), dp(14), dp(14));
+    final int padH = dp(14);
+    final int padV = dp(12);
+    root.setPadding(padH, padV, padH, padV);
+    root.setOnApplyWindowInsetsListener((v, insets) -> {
+      Insets sys = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+      Insets ime = insets.getInsets(WindowInsets.Type.ime());
+      v.setPadding(
+          sys.left + padH,
+          sys.top + padV,
+          sys.right + padH,
+          Math.max(sys.bottom, ime.bottom) + padV);
+      return WindowInsets.CONSUMED;
+    });
 
     // Title header
     TextView title = new TextView(this);

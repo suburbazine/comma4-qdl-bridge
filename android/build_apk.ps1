@@ -4,7 +4,7 @@ param(
   [string]$BuildToolsVer = "36.0.0",
   [string]$PlatformVer = "android-35",
   [string]$Keystore = "",
-  [string]$OutApk = "C4-QDL-Bridge-v1.0.0.apk"
+  [string]$OutApk = "C4-QDL-Bridge-v1.0.1.apk"
 )
 
 $ErrorActionPreference = "Stop"
