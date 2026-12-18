@@ -1,0 +1,23 @@
+{
+  "name": "comma4-qdl-bridge-host",
+  "version": "1.0.0",
+  "description": "Host CLI and interactive recovery console for C4 QDL Bridge with Qualcomm SDM845 A/B Partition Type GUID swapping",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "console": "node qdl-bridge.mjs --fetch-programmer --repl",
+    "doctor": "node qdl-bridge.mjs --doctor",
+    "inspect": "node qdl-bridge.mjs --fetch-programmer --inspect",
+    "recover-a": "node qdl-bridge.mjs --fetch-programmer --set-active a --reset",
+    "recover-b": "node qdl-bridge.mjs --fetch-programmer --set-active b --reset",
+    "test": "node test/gpt-parity.test.mjs"
+  },
+  "dependencies": {
+    "@incognitojam/tiny-struct": "https://npm.jsr.io/~/11/@jsr/incognitojam__tiny-struct/0.1.2.tgz",
+    "crc-32": "^1.2.2",
+    "fast-xml-parser": "^5.0.8"
+  }
+}

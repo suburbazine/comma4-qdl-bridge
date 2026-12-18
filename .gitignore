@@ -1,0 +1,8 @@
+android/build/
+*.apk
+*.idsig
+*.keystore
+host/node_modules/
+host/programmer.bin
+*.bin
+.DS_Store
